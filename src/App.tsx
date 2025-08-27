@@ -1,32 +1,23 @@
-import React, { useState } from "react";
-import TodoInput from "./components/TodoInput";
-import TodoList from "./components/TodoList";
-import { Todo } from "./types";
-import "./App.css";
 
-function App() {
-  const [todos, setTodos] = useState<Todo[]>([]);
+import React from "react";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import TodoPage from "./pages/TodoPage";
+import AboutPage from "./pages/AboutPage";
+import Navbar from "./components/Navbar";
+import "./App.css"; // keep global styles if you want
 
-  const addTodo = (text: string) => {
-    const newTodo: Todo = { id: Date.now(), text, completed: false };
-    setTodos([...todos, newTodo]);
-  };
-
-  const toggleTodo = (id: number) => {
-    setTodos(todos.map(t => t.id === id ? { ...t, completed: !t.completed } : t));
-  };
-
-  const deleteTodo = (id: number) => {
-    setTodos(todos.filter(t => t.id !== id));
-  };
-
+export default function App() {
   return (
-    <div className="App">
-      <h1>To-Do List</h1>
-      <TodoInput onAdd={addTodo} />
-      <TodoList todos={todos} onToggle={toggleTodo} onDelete={deleteTodo} />
-    </div>
+    <Router>
+      <div className="app-container">
+        <Navbar />
+        <main className="main-content">
+          <Routes>
+            <Route path="/" element={<TodoPage />} />
+            <Route path="/about" element={<AboutPage />} />
+          </Routes>
+        </main>
+      </div>
+    </Router>
   );
 }
-
-export default App;

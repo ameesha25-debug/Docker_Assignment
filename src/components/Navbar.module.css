@@ -1,0 +1,39 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #282c34;
+  padding: 0.8rem 2rem;
+}
+
+.logo {
+  color: #61dafb;
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.navLinks {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+}
+
+.navButton {
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+  transition: 0.3s;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+}
+
+.navButton:hover {
+  background: #3a3f4b;
+}
+
+.active {
+  background: #444b57; /* Dark highlight */
+  color: #61dafb;      /* Accent */
+}

@@ -6,12 +6,17 @@ interface Props {
 
 export default function TodoInput({ onAdd }: Props) {
   const [task, setTask] = useState("");
+  const [error, setError] = useState("");
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    if (!task.trim()) return;
+    if (!task.trim()) {
+      setError("Task cannot be empty");
+      return;
+    }
     onAdd(task);
     setTask("");
+    setError("");
   };
 
   return (
@@ -23,6 +28,7 @@ export default function TodoInput({ onAdd }: Props) {
         onChange={(e) => setTask(e.target.value)}
       />
       <button type="submit">Add</button>
+      {error && <p style={{ color: "red" }}>{error}</p>}
     </form>
   );
 }
